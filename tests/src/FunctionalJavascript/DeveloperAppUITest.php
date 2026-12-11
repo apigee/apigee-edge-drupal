@@ -36,8 +36,14 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalJavascriptTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     $this->products[] = $this->createProduct();
     $this->account = $this->createAccount(static::$permissions);
     $this->drupalLogin($this->account);

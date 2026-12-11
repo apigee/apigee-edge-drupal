@@ -39,6 +39,11 @@ use Drupal\user\UserInterface;
  */
 class ApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptTestBase {
 
+  /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
   protected const USER_WITH_BYPASS_PERM = 'user_with_bypass_perm';
   protected const INTERNAL_ROLE = 'internal';
   protected const PUBLIC_VISIBILITY = 'public';
@@ -98,6 +103,7 @@ class ApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->roleStorage = $this->container->get('entity_type.manager')->getStorage('user_role');
     $this->accessControlHandler = $this->container->get('entity_type.manager')->getAccessControlHandler('api_product');

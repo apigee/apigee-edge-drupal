@@ -39,9 +39,20 @@ class ApigeeMockApiClientServiceProvider extends ServiceProviderBase {
    * {@inheritdoc}
    */
   public function alter(ContainerBuilder $container) {
-    // Override the ClientFactory with our mock client factory.
+    $mock_factory = new Reference('apigee_mock_api_client.mock_http_client_factory');
+    // Override the ClientFactory with our mock client factory, including on
+    // SDKConnector decorators when apigee_edge_debug or apigee_edge_test are
+    // installed alongside apigee_mock_api_client.
     $container->getDefinition('apigee_edge.sdk_connector')
-      ->replaceArgument(0, new Reference('apigee_mock_api_client.mock_http_client_factory'));
+      ->replaceArgument(0, $mock_factory);
+    if ($container->hasDefinition('apigee_edge_debug.sdk_connector')) {
+      $container->getDefinition('apigee_edge_debug.sdk_connector')
+        ->replaceArgument(1, $mock_factory);
+    }
+    if ($container->hasDefinition('apigee_edge_test.sdk_connector')) {
+      $container->getDefinition('apigee_edge_test.sdk_connector')
+        ->replaceArgument(2, $mock_factory);
+    }
   }
 
 }

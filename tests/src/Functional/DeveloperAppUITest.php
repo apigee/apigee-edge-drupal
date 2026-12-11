@@ -41,6 +41,11 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = [
     'field_ui',
   ];
@@ -54,7 +59,8 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalTestBase {
     // We can not override self::$modules in this trait because that would
     // conflict with \Drupal\Tests\BrowserTestBase::$modules where both
     // traits are being used.
-    $this->installExtraModules(['block']);
+    $this->installExtraModules(['apigee_edge_test', 'block']);
+    $this->enableStatefulMock();
     $this->drupalPlaceBlock('local_tasks_block');
     $this->drupalPlaceBlock('system_breadcrumb_block');
     $this->drupalPlaceBlock('system_menu_block:account');

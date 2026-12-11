@@ -35,6 +35,11 @@ use Drupal\user\RoleInterface;
 class DeveloperAppPermissionTest extends ApigeeEdgeFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * A user with this permission has access to all routes by this entity.
    */
   protected const ADMINISTER_PERMISSION = 'administer developer_app';
@@ -123,6 +128,7 @@ class DeveloperAppPermissionTest extends ApigeeEdgeFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->entityType = $this->container->get('entity_type.manager')->getDefinition('developer_app');
 

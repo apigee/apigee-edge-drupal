@@ -37,6 +37,11 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected $defaultTheme = 'classy';
 
   /**
@@ -97,9 +102,23 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
       $this->username = $test_key_type->getUsername($test_key);
       $this->password = $test_key_type->getPassword($test_key);
       $this->endpoint = $test_key_type->getEndpoint($test_key);
+      if (!$this->integration_enabled) {
+        if (!$this->container->get('email.validator')->isValid((string) $this->username)) {
+          $this->username = 'foo@example.com';
+          $key_value = json_decode($test_key->getKeyProvider()->getConfiguration()['key_value'], TRUE);
+          $key_value['username'] = $this->username;
+          $test_key->setKeyValue(json_encode($key_value));
+          $test_key->save();
+        }
+        $this->enableStatefulMock(FALSE, [
+          'username' => $this->username,
+          'password' => $this->password,
+        ]);
+      }
     }
     else {
       $this->account_key = $test_key_type->getAccountKey($test_key);
+      $this->enableStatefulMock(TRUE);
     }
     // Restore the default HTTP timeout set by the testing module because
     // we would like to run a test that tries to connect to an invalid
@@ -399,7 +418,7 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
       $invalid_endpoint = 'enterprise.apigee.com/platform/orgname';
       $page->selectFieldOption('key_input_settings[instance_type]', EdgeKeyTypeInterface::INSTANCE_TYPE_PRIVATE);
       $page->fillField('Apigee endpoint', "https://{$invalid_endpoint}/");
-      $this->assertSendRequestMessage('.messages--error', "Failed to connect to Apigee Edge. The given endpoint (https://{$invalid_endpoint}/) is incorrect or something is wrong with the connection. Error message: ");
+      $this->assertSendRequestMessage('.messages--error', "Failed to connect to Private Cloud. The given endpoint (https://{$invalid_endpoint}/) is incorrect or something is wrong with the connection. Error message: ");
       $invalid_endpoint_escaped = str_replace('/', '\/', $invalid_endpoint);
       $web_assert->elementContains('css', 'textarea[data-drupal-selector="edit-debug-text"]', "\"endpoint\": \"https:\/\/{$invalid_endpoint_escaped}\/\"");
       $web_assert->fieldValueEquals('Apigee endpoint', "https://{$invalid_endpoint}/");
