@@ -31,6 +31,11 @@ use Drupal\Core\Url;
 class AppSettingsFormTest extends ApigeeEdgeFunctionalJavascriptTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * Default API product entity.
    *
    * @var \Drupal\apigee_edge\Entity\ApiProductInterface
@@ -42,6 +47,7 @@ class AppSettingsFormTest extends ApigeeEdgeFunctionalJavascriptTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     $this->defaultApiProduct = $this->createProduct();
   }
 

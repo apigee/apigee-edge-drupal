@@ -6,9 +6,13 @@ services:
     class: Drupal\apigee_mock_api_client\DatabaseMockStorage
     arguments: ['@queue.database', '@state']
 
+  apigee_mock_api_client.stateful_responder:
+    class: Drupal\apigee_mock_api_client\StatefulApigeeMockResponder
+    arguments: ['@keyvalue', '@uuid']
+
   apigee_mock_api_client.mock_http_handler_stack:
     class: Drupal\apigee_mock_api_client\MockHandlerStack
-    arguments: ['@apigee_mock_api_client.db_mock_storage', '@apigee_mock_api_client.response_factory', '@apigee_mock_api_client_twig']
+    arguments: ['@apigee_mock_api_client.db_mock_storage', '@apigee_mock_api_client.response_factory', '@apigee_mock_api_client_twig', '@apigee_mock_api_client.stateful_responder']
 
   apigee_mock_api_client.response_factory:
     class: Apigee\MockClient\ResponseFactory

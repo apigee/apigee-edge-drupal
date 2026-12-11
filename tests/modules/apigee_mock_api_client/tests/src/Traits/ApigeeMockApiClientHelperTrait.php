@@ -88,6 +88,21 @@ trait ApigeeMockApiClientHelperTrait {
   }
 
   /**
+   * Enables the stateful database-backed mock responder in offline mode.
+   *
+   * @param bool $apigeex
+   *   TRUE to emulate an Apigee X (CLOUD) organization, FALSE for Edge.
+   * @param array $auth_config
+   *   Optional expected credentials map (`username`, `password`) to enforce on
+   *   mocked HTTP requests.
+   */
+  protected function enableStatefulMock(bool $apigeex = FALSE, array $auth_config = []): void {
+    if (!$this->integration_enabled) {
+      $this->container->get('apigee_mock_api_client.stateful_responder')->enable($apigeex, $auth_config);
+    }
+  }
+
+  /**
    * Setup.
    */
   protected function apigeeTestPropertiesSetup() {

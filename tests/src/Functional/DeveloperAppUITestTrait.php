@@ -22,7 +22,6 @@ namespace Drupal\Tests\apigee_edge\Functional;
 
 use Apigee\Edge\Structure\CredentialProduct;
 use Drupal\Core\Url;
-use Drupal\Tests\apigee_edge\Traits\ApigeeEdgeFunctionalTestTrait;
 use Drupal\apigee_edge\Entity\ApiProduct;
 use Drupal\apigee_edge\Entity\Developer;
 use Drupal\apigee_edge\Entity\DeveloperApp;
@@ -33,8 +32,6 @@ use Drupal\user\UserInterface;
  * Contains re-usable components for developer app UI tests.
  */
 trait DeveloperAppUITestTrait {
-
-  use ApigeeEdgeFunctionalTestTrait;
 
   /**
    * Default user.
@@ -376,7 +373,7 @@ trait DeveloperAppUITestTrait {
    *   Array of breadcrumb links.
    */
   protected function getBreadcrumbLinks(): array {
-    return $this->xpath('//nav[@role="navigation"]/ol/li/a');
+    return $this->xpath('//nav[@aria-labelledby="system-breadcrumb"]/ol/li/a');
   }
 
 }

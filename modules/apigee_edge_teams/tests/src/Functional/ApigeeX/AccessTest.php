@@ -35,6 +35,11 @@ use Symfony\Component\Routing\Route;
 class AccessTest extends ApigeeEdgeTeamsFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * The team entity storage.
    *
    * @var \Drupal\apigee_edge_teams\Entity\Storage\TeamStorageInterface
@@ -205,6 +210,7 @@ class AccessTest extends ApigeeEdgeTeamsFunctionalTestBase {
     // Setting isApigeeX() to true for Apigee X org.
     TeamApp::$apigeex = TRUE;
     parent::setUp();
+    $this->enableStatefulMock(TRUE);
 
     $this->teamStorage = $this->container->get('entity_type.manager')->getStorage('team');
     $this->teamAppStorage = $this->container->get('entity_type.manager')->getStorage('team_app');

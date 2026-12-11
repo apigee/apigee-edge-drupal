@@ -35,6 +35,11 @@ use Drupal\apigee_edge\Entity\DeveloperApp;
 class CacheTest extends ApigeeEdgeFunctionalJavascriptTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * The Drupal user that belongs to the developer app's developer.
    *
    * @var \Drupal\user\UserInterface
@@ -67,6 +72,8 @@ class CacheTest extends ApigeeEdgeFunctionalJavascriptTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->installExtraModules(['apigee_edge_test']);
+    $this->enableStatefulMock();
     $this->account = $this->createAccount([
       'create developer_app',
       'view own developer_app',

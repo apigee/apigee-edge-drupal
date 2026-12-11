@@ -25,6 +25,7 @@ use Apigee\MockClient\GuzzleHttp\MockHandler;
 use Apigee\MockClient\MockStorageInterface;
 use Apigee\MockClient\ResponseFactoryInterface;
 use GuzzleHttp\Psr7\Response;
+use Psr\Http\Message\RequestInterface;
 use Symfony\Component\Yaml\Yaml;
 use Twig\Environment;
 
@@ -58,6 +59,13 @@ class MockHandlerStack extends MockHandler {
   protected $twig;
 
   /**
+   * Optional stateful responder for opt-in offline functional tests.
+   *
+   * @var \Drupal\apigee_mock_api_client\StatefulApigeeMockResponder|null
+   */
+  protected ?StatefulApigeeMockResponder $statefulResponder;
+
+  /**
    * Override the mock handler constructor.
    *
    * @param \Apigee\MockClient\MockStorageInterface $storage
@@ -66,12 +74,35 @@ class MockHandlerStack extends MockHandler {
    *   The response factory.
    * @param \Twig\Environment $twig
    *   The twig environment used in the response generator.
+   * @param \Drupal\apigee_mock_api_client\StatefulApigeeMockResponder|null $stateful_responder
+   *   Optional opt-in stateful responder used when no matcher or queued
+   *   response is registered.
    */
-  public function __construct(MockStorageInterface $storage, ResponseFactoryInterface $response_factory, Environment $twig) {
+  public function __construct(MockStorageInterface $storage, ResponseFactoryInterface $response_factory, Environment $twig, ?StatefulApigeeMockResponder $stateful_responder = NULL) {
     parent::__construct($storage);
 
     $this->responseFactory = $response_factory;
     $this->twig = $twig;
+    $this->statefulResponder = $stateful_responder;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function __invoke(RequestInterface $request, array $options) {
+    foreach ($this->storage->matchableResults() as $result) {
+      if ($result->matches($request)) {
+        return parent::__invoke($request, $options);
+      }
+    }
+    if ($this->storage->responseCount() > 0 || $this->storage->default() !== NULL) {
+      return parent::__invoke($request, $options);
+    }
+    if ($this->statefulResponder !== NULL && $this->statefulResponder->isEnabled()) {
+      $this->storage->addRequest($request);
+      return $this->statefulResponder->handle($request);
+    }
+    return parent::__invoke($request, $options);
   }
 
   /**
