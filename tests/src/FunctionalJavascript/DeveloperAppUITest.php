@@ -36,8 +36,14 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalJavascriptTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     $this->products[] = $this->createProduct();
     $this->account = $this->createAccount(static::$permissions);
     $this->drupalLogin($this->account);
@@ -116,6 +122,7 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalJavascriptTestBase {
     $this->assertSession()->pageTextContains('http://example.com');
     $this->drupalGet($app_edit_url);
     $this->submitForm(['callbackUrl[0][value]' => 'https://example.com'], 'Save');
+    $this->assertSession()->waitForText('App has been successfully updated.', 30000);
     $this->assertSession()->pageTextContains('App has been successfully updated.');
     $this->assertSession()->pageTextContains('https://example.com');
   }

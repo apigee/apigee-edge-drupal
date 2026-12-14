@@ -75,7 +75,7 @@ abstract class ApigeeEdgeFunctionalJavascriptTestBase extends WebDriverTestBase 
       ->createFilename("{$filename_prefix}-{$test_id}.png", $screenshots_dir);
     // Also create a log entry because that way we can understand the state of
     // the system before a screenshot got created more easily from logs.
-    $this->container->get('logger.channel.apigee_edge_test')->debug("Creating new screenshot: {$filename}.");
+    $this->container->get('logger.factory')->get('apigee_edge_test')->debug("Creating new screenshot: {$filename}.");
     parent::createScreenshot($filename, $set_background_color);
   }
 

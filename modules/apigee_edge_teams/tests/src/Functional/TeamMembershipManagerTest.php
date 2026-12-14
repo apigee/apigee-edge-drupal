@@ -28,6 +28,11 @@ namespace Drupal\Tests\apigee_edge_teams\Functional;
 class TeamMembershipManagerTest extends ApigeeEdgeTeamsFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * The developer entity storage.
    *
    * @var \Drupal\apigee_edge\Entity\Storage\DeveloperStorageInterface
@@ -60,6 +65,7 @@ class TeamMembershipManagerTest extends ApigeeEdgeTeamsFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->developerStorage = $this->container->get('entity_type.manager')->getStorage('developer');
     $this->teamStorage = $this->container->get('entity_type.manager')->getStorage('team');

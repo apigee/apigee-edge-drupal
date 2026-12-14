@@ -55,6 +55,11 @@ class DeveloperSyncTest extends ApigeeEdgeFunctionalTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = [
     'link',
     'block',
@@ -157,6 +162,7 @@ class DeveloperSyncTest extends ApigeeEdgeFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->drupalPlaceBlock('system_breadcrumb_block');
     $this->fieldNamePrefix = $this->config('field_ui.settings')->get('field_prefix');

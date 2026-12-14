@@ -33,6 +33,11 @@ class ConfigurationPermissionTest extends ApigeeEdgeFunctionalTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = [
     'block',
     'field_ui',
@@ -43,6 +48,7 @@ class ConfigurationPermissionTest extends ApigeeEdgeFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     $this->drupalPlaceBlock('local_actions_block');
   }
 

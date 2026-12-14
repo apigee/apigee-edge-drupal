@@ -27,6 +27,19 @@ namespace Drupal\Tests\apigee_edge\Functional;
 class OverriddenEntityClassTest extends ApigeeEdgeFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+    $this->installExtraModules(['apigee_edge_test']);
+  }
+
+  /**
    * Tests class overriding.
    */
   public function testClassOverride() {
