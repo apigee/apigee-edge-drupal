@@ -102,23 +102,13 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
       $this->username = $test_key_type->getUsername($test_key);
       $this->password = $test_key_type->getPassword($test_key);
       $this->endpoint = $test_key_type->getEndpoint($test_key);
-      if (!$this->integration_enabled) {
-        if (!$this->container->get('email.validator')->isValid((string) $this->username)) {
-          $this->username = 'foo@example.com';
-          $key_value = json_decode($test_key->getKeyProvider()->getConfiguration()['key_value'], TRUE);
-          $key_value['username'] = $this->username;
-          $test_key->setKeyValue(json_encode($key_value));
-          $test_key->save();
-        }
-        $this->enableStatefulMock(FALSE, [
-          'username' => $this->username,
-          'password' => $this->password,
-        ]);
-      }
+      $this->enableStatefulMock(FALSE, [
+        'username' => $this->username,
+        'password' => $this->password,
+      ]);
     }
     else {
       $this->account_key = $test_key_type->getAccountKey($test_key);
-      $this->enableStatefulMock(TRUE);
     }
     // Restore the default HTTP timeout set by the testing module because
     // we would like to run a test that tries to connect to an invalid
