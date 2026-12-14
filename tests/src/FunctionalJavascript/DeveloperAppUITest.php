@@ -113,15 +113,18 @@ class DeveloperAppUITest extends ApigeeEdgeFunctionalJavascriptTestBase {
     $this->drupalGet($app_edit_url);
     $this->submitForm(['callbackUrl[0][value]' => 'sap://example.com'], 'Save');
     $this->createScreenshot('DeveloperAppUITest-' . __FUNCTION__);
+    $this->assertSession()->waitForText('App has been successfully updated.', 30000);
     $this->assertSession()->pageTextContains('App has been successfully updated.');
     $this->assertSession()->pageTextContains('sap://example.com');
     $this->drupalGet($app_edit_url);
     $this->submitForm(['callbackUrl[0][value]' => 'http://example.com'], 'Save');
     $this->createScreenshot('DeveloperAppUITest-' . __FUNCTION__);
+    $this->assertSession()->waitForText('App has been successfully updated.', 30000);
     $this->assertSession()->pageTextContains('App has been successfully updated.');
     $this->assertSession()->pageTextContains('http://example.com');
     $this->drupalGet($app_edit_url);
     $this->submitForm(['callbackUrl[0][value]' => 'https://example.com'], 'Save');
+    $this->assertSession()->waitForText('App has been successfully updated.', 30000);
     $this->assertSession()->pageTextContains('App has been successfully updated.');
     $this->assertSession()->pageTextContains('https://example.com');
   }

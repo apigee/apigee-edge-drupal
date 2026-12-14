@@ -198,6 +198,8 @@ class CacheTest extends ApigeeEdgeFunctionalJavascriptTestBase {
     $this->assertSession()->fieldValueEquals('displayName[0][value]', $name);
     // Submit the form to clear render caches.
     $this->submitForm([], 'Save');
+    $this->assertSession()->waitForText('App has been successfully updated.', 30000);
+    $this->assertSession()->pageTextContains('App has been successfully updated.');
     // Update the label of the "cached" developer app entity so the next
     // warmCaches() method call could find the related link to that on the
     // Apps page.
@@ -218,6 +220,8 @@ class CacheTest extends ApigeeEdgeFunctionalJavascriptTestBase {
         'first_name[0][value]' => $this->randomMachineName(),
         'last_name[0][value]' => $this->randomMachineName(),
       ], 'Save');
+      $this->assertSession()->waitForText('The changes have been saved.', 30000);
+      $this->assertSession()->pageTextContains('The changes have been saved.');
     });
   }
 
