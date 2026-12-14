@@ -39,7 +39,7 @@
     <!--  Apigee Edge credentials defaults  -->
     <env name="APIGEE_EDGE_AUTH_TYPE" value="basic"/>
     <env name="APIGEE_EDGE_ORGANIZATION" value="foo"/>
-    <env name="APIGEE_EDGE_USERNAME" value="foo@@example.com"/>
+    <env name="APIGEE_EDGE_USERNAME" value="foo@example.com"/>
     <env name="APIGEE_EDGE_PASSWORD" value="****************"/>
     <env name="APIGEE_EDGE_INSTANCE_TYPE" value="public"/>
     <env name="APIGEE_INTEGRATION_ENABLE" value="0"/>

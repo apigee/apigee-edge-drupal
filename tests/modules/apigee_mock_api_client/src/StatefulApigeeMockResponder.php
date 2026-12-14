@@ -90,13 +90,6 @@ class StatefulApigeeMockResponder {
   }
 
   /**
-   * Disables and clears stateful mock storage.
-   */
-  public function disable(): void {
-    $this->keyValue->get(self::COLLECTION)->deleteAll();
-  }
-
-  /**
    * Returns whether stateful fallback handling is enabled for the active test.
    */
   public function isEnabled(): bool {

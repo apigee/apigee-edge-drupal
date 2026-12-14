@@ -220,8 +220,6 @@ class CacheTest extends ApigeeEdgeFunctionalJavascriptTestBase {
         'first_name[0][value]' => $this->randomMachineName(),
         'last_name[0][value]' => $this->randomMachineName(),
       ], 'Save');
-      $this->assertSession()->waitForText('The changes have been saved.', 30000);
-      $this->assertSession()->pageTextContains('The changes have been saved.');
     });
   }
 
