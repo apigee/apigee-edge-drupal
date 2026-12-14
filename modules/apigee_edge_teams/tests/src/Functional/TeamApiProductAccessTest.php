@@ -36,6 +36,11 @@ use Drupal\apigee_edge_teams\Entity\TeamRoleInterface;
  */
 class TeamApiProductAccessTest extends ApigeeEdgeTeamsFunctionalTestBase {
 
+  /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
   protected const PUBLIC_VISIBILITY = 'public';
 
   protected const PRIVATE_VISIBILITY = 'private';
@@ -118,6 +123,7 @@ class TeamApiProductAccessTest extends ApigeeEdgeTeamsFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->apiProductStorage = $this->container->get('entity_type.manager')->getStorage('api_product');
     $this->teamStorage = $this->container->get('entity_type.manager')->getStorage('team');

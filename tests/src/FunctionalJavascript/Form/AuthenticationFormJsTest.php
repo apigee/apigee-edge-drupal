@@ -37,6 +37,11 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected $defaultTheme = 'classy';
 
   /**
@@ -97,6 +102,10 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
       $this->username = $test_key_type->getUsername($test_key);
       $this->password = $test_key_type->getPassword($test_key);
       $this->endpoint = $test_key_type->getEndpoint($test_key);
+      $this->enableStatefulMock(FALSE, [
+        'username' => $this->username,
+        'password' => $this->password,
+      ]);
     }
     else {
       $this->account_key = $test_key_type->getAccountKey($test_key);
@@ -399,7 +408,7 @@ class AuthenticationFormJsTest extends ApigeeEdgeFunctionalJavascriptTestBase {
       $invalid_endpoint = 'enterprise.apigee.com/platform/orgname';
       $page->selectFieldOption('key_input_settings[instance_type]', EdgeKeyTypeInterface::INSTANCE_TYPE_PRIVATE);
       $page->fillField('Apigee endpoint', "https://{$invalid_endpoint}/");
-      $this->assertSendRequestMessage('.messages--error', "Failed to connect to Apigee Edge. The given endpoint (https://{$invalid_endpoint}/) is incorrect or something is wrong with the connection. Error message: ");
+      $this->assertSendRequestMessage('.messages--error', "Failed to connect to Private Cloud. The given endpoint (https://{$invalid_endpoint}/) is incorrect or something is wrong with the connection. Error message: ");
       $invalid_endpoint_escaped = str_replace('/', '\/', $invalid_endpoint);
       $web_assert->elementContains('css', 'textarea[data-drupal-selector="edit-debug-text"]', "\"endpoint\": \"https:\/\/{$invalid_endpoint_escaped}\/\"");
       $web_assert->fieldValueEquals('Apigee endpoint', "https://{$invalid_endpoint}/");

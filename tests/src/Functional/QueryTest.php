@@ -32,6 +32,11 @@ use Drupal\apigee_edge\Entity\DeveloperApp;
 class QueryTest extends ApigeeEdgeFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * The developer entity storage.
    *
    * @var \Drupal\apigee_edge\Entity\Storage\DeveloperStorageInterface
@@ -90,6 +95,7 @@ class QueryTest extends ApigeeEdgeFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     $this->developerStorage = $this->container->get('entity_type.manager')->getStorage('developer');
     $this->developerAppStorage = $this->container->get('entity_type.manager')->getStorage('developer_app');
     $this->prefix = $this->randomMachineName();

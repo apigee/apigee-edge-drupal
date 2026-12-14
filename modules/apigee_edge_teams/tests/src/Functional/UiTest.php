@@ -38,6 +38,11 @@ class UiTest extends ApigeeEdgeTeamsFunctionalTestBase {
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = [
     'field_ui',
   ];
@@ -89,6 +94,7 @@ class UiTest extends ApigeeEdgeTeamsFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->teamStorage = $this->container->get('entity_type.manager')->getStorage('team');
 

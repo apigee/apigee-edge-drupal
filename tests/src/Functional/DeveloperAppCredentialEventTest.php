@@ -37,6 +37,11 @@ use Drupal\apigee_edge_test_app_keys\EventSubscriber\CreateDeleteAppKey;
 class DeveloperAppCredentialEventTest extends ApigeeEdgeFunctionalTestBase {
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
    * The Drupal user that belongs to the developer app's developer.
    *
    * @var \Drupal\user\UserInterface
@@ -69,6 +74,7 @@ class DeveloperAppCredentialEventTest extends ApigeeEdgeFunctionalTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
 
     $this->installExtraModules(['apigee_edge_test_app_keys']);
 

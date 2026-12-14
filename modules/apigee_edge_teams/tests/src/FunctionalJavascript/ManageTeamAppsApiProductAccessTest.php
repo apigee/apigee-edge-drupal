@@ -36,6 +36,11 @@ class ManageTeamAppsApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptT
   /**
    * {@inheritdoc}
    */
+  protected static $mock_api_client_ready = TRUE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = [
     'apigee_edge_teams',
   ];
@@ -53,6 +58,13 @@ class ManageTeamAppsApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptT
    * @var \Drupal\apigee_edge_teams\Entity\TeamInterface
    */
   protected $team;
+
+  /**
+   * An additional team entity so changing the Owner select triggers AJAX.
+   *
+   * @var \Drupal\apigee_edge_teams\Entity\TeamInterface
+   */
+  protected $otherTeam;
 
   /**
    * A team app entity.
@@ -87,6 +99,7 @@ class ManageTeamAppsApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptT
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->enableStatefulMock();
     // Users with manage team apps permissions can see private API products.
     $this->config('apigee_edge_teams.team_settings')->set('non_member_team_apps_visible_api_products', ['private'])->save();
 
@@ -129,8 +142,16 @@ class ManageTeamAppsApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptT
 
     /** @var \Drupal\apigee_edge_teams\Entity\Storage\TeamStorageInterface $teamStorage */
     $teamStorage = $this->container->get('entity_type.manager')->getStorage('team');
+    $otherTeamName = 'a' . strtolower($this->randomMachineName());
+    $otherTeam = $teamStorage->create([
+      'name' => $otherTeamName,
+      'displayName' => $otherTeamName,
+    ]);
+    $otherTeam->save();
+    $this->otherTeam = $otherTeam;
     // Use the machine name as both value because it makes easier the debugging.
-    $teamName = strtolower($this->randomMachineName());
+    // Prefix with "z" so $otherTeam is selected initially on the add form.
+    $teamName = 'z' . strtolower($this->randomMachineName());
     $team = $teamStorage->create([
       'name' => $teamName,
       'displayName' => $teamName,
@@ -172,6 +193,14 @@ class ManageTeamAppsApiProductAccessTest extends ApigeeEdgeFunctionalJavascriptT
     if ($this->team !== NULL) {
       try {
         $this->team->delete();
+      }
+      catch (\Exception $exception) {
+        $this->logException($exception);
+      }
+    }
+    if ($this->otherTeam !== NULL) {
+      try {
+        $this->otherTeam->delete();
       }
       catch (\Exception $exception) {
         $this->logException($exception);
