@@ -123,10 +123,10 @@ jobs:
         echo "APIGEE_EDGE_INSTANCE_TYPE=hybrid" >> $GITHUB_ENV
         composer show > composer-show.txt
 
-    # - name: "Drupal check"
-    #   run: |
-    #     cd drupal
-    #     vendor/bin/drupal-check modules/contrib/apigee_edge
+    - name: "Drupal check"
+      run: |
+        cd drupal
+        vendor/bin/drupal-check modules/contrib/apigee_edge
 
     - uses: nanasess/setup-chromedriver@ef5c64a93512d266b23b80bae95e46a67f30e703 # v2
 
