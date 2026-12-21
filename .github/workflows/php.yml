@@ -29,7 +29,8 @@ jobs:
           - "8.5"
         drupal-core:
           # Should update the following as the minimum supported version from Drupal.org
-          - "11.3.x"
+          - "11.4.x"
+          - "11.5.x"
         instance-type:
           - "Edge"
           - "X"
